@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Generate Reports</h3>
+<div class="card p-3">
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <div class="mb-2">
+      {{ form.report_type() }}
+    </div>
+    <div class="row">
+      <div class="col-md-4">{{ form.klass(class_="form-select") }}</div>
+      <div class="col-md-4">{{ form.student_id(class_="form-control", placeholder="Student ID for individual") }}</div>
+    </div>
+    <div class="row mt-2">
+      <div class="col">{{ form.start_date(class_="form-control", type="date") }}</div>
+      <div class="col">{{ form.end_date(class_="form-control", type="date") }}</div>
+    </div>
+    <div class="mt-3">
+      <button class="btn btn-primary">{{ form.submit.label }}</button>
+      <a class="btn btn-outline-secondary" id="exportExcel">Export Excel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

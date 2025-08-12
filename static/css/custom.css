@@ -1,0 +1,36 @@
+/* Override Bootstrap primary color to green */
+
+:root {
+  --bs-primary: #198754;           /* Bootstrap green */
+  --bs-primary-rgb: 25, 135, 84;
+  --bs-primary-hover-bg: #157347;
+  --bs-primary-bg-subtle: #d1e7dd;
+  --bs-primary-text: #ffffff;
+}
+
+/* Navbar background override */
+.navbar, .bg-primary {
+  background-color: var(--bs-primary) !important;
+}
+
+/* Primary button override */
+.btn-primary {
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--bs-primary-hover-bg) !important;
+  border-color: var(--bs-primary-hover-bg) !important;
+}
+
+/* Links and text with primary color */
+.text-primary {
+  color: var(--bs-primary) !important;
+}
+
+/* Optional: make body background white and text black */
+body {
+  background-color: white !important;
+  color: #000 !important;
+}

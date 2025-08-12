@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Manage Students</h3>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>Add Student</h5>
+      <form method="post">
+        {{ form.hidden_tag() }}
+        <div class="mb-2">{{ form.student_id(class_="form-control", placeholder="Student ID") }}</div>
+        <div class="mb-2">{{ form.name(class_="form-control", placeholder="Full name") }}</div>
+        <div class="mb-2">{{ form.klass(class_="form-select") }}</div>
+        <button class="btn btn-success btn-sm">{{ form.submit.label }}</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <h5>Students List</h5>
+        <table class="table table-sm">
+          <thead><tr><th>ID</th><th>Name</th><th>Class</th><th></th></tr></thead>
+          <tbody>
+            {% for s in students %}
+            <tr>
+              <td>{{ s.student_id }}</td>
+              <td>{{ s.name }}</td>
+              <td>{{ s.klass }}</td>
+              <td>
+                <form method="post" action="{{ url_for('delete_student', student_pk=s.id) }}" style="display:inline">
+                  <button class="btn btn-danger btn-sm" onclick="return confirm('Delete student?')">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

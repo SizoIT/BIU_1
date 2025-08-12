@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="row">
+  <div class="col-md-8">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Students per Semester</h5>
+        <div class="row">
+          {% for sem, cnt in counts.items() %}
+          <div class="col-6 col-md-3">
+            <div class="p-3 border rounded">
+              <h6>{{ sem }}</h6>
+              <strong>{{ cnt }}</strong>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5>Recent Absences (Latest)</h5>
+        <ul class="list-group">
+          {% for a in recent_absences %}
+          <li class="list-group-item">
+            {{ a.student.name }} ({{ a.student.student_id }}) — {{ a.start_date }} to {{ a.end_date }}
+            <a href="{{ url_for('view_absences', student_pk=a.student.id) }}" class="btn btn-sm btn-link">View</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>This Week</h5>
+      <p>Total absences this week: <strong>{{ week_count }}</strong></p>
+      <a class="btn btn-sm btn-primary" href="{{ url_for('reports') }}">Download Quick Reports</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

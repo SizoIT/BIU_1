@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ 'Edit Absence' if edit else 'Add Absence' }}</h3>
+<div class="card p-3">
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <div class="mb-2">{{ form.student_id(class_="form-control", placeholder="Student ID (e.g. S2001)") }}</div>
+    <div class="row">
+      <div class="col">
+        <label>Start Date</label>
+        {{ form.start_date(class_="form-control", type="date") }}
+      </div>
+      <div class="col">
+        <label>End Date</label>
+        {{ form.end_date(class_="form-control", type="date") }}
+      </div>
+    </div>
+    <div class="mb-2 mt-2">{{ form.reason(class_="form-control", rows=3, placeholder="Reason for absence") }}</div>
+    <button class="btn btn-primary btn-sm">{{ form.submit.label }}</button>
+  </form>
+</div>
+{% endblock %}
